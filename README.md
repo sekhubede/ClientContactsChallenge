@@ -16,6 +16,7 @@ A small web app for managing clients and contacts, and the many-to-many links be
 | [.NET SDK](https://dotnet.microsoft.com/download) | 11.0 | `dotnet --list-sdks` should list an 11.x SDK |
 | SQL Server | 2019 or later | Developer, Express or LocalDB all work |
 | [sqlcmd](https://learn.microsoft.com/sql/tools/sqlcmd/sqlcmd-utility) | any | Or run the script in SQL Server Management Studio instead |
+| Visual Studio (optional) | 2026, 18.11 or later | The .NET 11 SDK needs MSBuild 18.11+. Visual Studio 2022 can't build this project; use the command line or VS Code instead. |
 
 Tested on Windows 11 with SQL Server 2019 Developer Edition and Windows authentication.
 
