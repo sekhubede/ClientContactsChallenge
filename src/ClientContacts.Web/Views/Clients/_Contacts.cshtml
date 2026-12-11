@@ -1,0 +1,53 @@
+@model ClientContactsViewModel
+
+@if (Model.Available.Count > 0)
+{
+    <form class="row g-2 align-items-center mb-3" method="post"
+          asp-action="LinkContact" asp-route-id="@Model.ClientId" data-link-form>
+        <div class="col-auto">
+            <label for="link-contact" class="visually-hidden">Contact to link</label>
+            <select id="link-contact" name="contactId" class="form-select">
+                @foreach (var contact in Model.Available)
+                {
+                    <option value="@contact.ContactId">@contact.FullName (@contact.Email)</option>
+                }
+            </select>
+        </div>
+        <div class="col-auto">
+            <button type="submit" class="btn btn-outline-primary">Link contact</button>
+        </div>
+    </form>
+}
+else
+{
+    <p class="text-muted">There are no more contacts to link. Create contacts on the Contacts page.</p>
+}
+
+@if (Model.Linked.Count == 0)
+{
+    <p>No contacts found.</p>
+}
+else
+{
+    <table class="table align-middle">
+        <thead>
+            <tr>
+                <th class="text-start">Contact full name</th>
+                <th class="text-start">Contact email address</th>
+                <th class="text-start"><span class="visually-hidden">Actions</span></th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var contact in Model.Linked)
+            {
+                <tr>
+                    <td class="text-start">@contact.FullName</td>
+                    <td class="text-start">@contact.Email</td>
+                    <td class="text-start">
+                        <a href="@Url.Action("UnlinkContact", new { id = Model.ClientId, contactId = contact.ContactId })" data-unlink>Unlink</a>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}

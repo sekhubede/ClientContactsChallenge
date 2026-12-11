@@ -1,0 +1,28 @@
+@model IReadOnlyList<ClientListItem>
+
+@if (Model.Count == 0)
+{
+    <p>No client(s) found.</p>
+}
+else
+{
+    <table class="table table-hover align-middle">
+        <thead>
+            <tr>
+                <th class="text-start">Name</th>
+                <th class="text-start">Client code</th>
+                <th class="text-center">No. of linked contacts</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var client in Model)
+            {
+                <tr>
+                    <td class="text-start"><a asp-action="Edit" asp-route-id="@client.ClientId">@client.Name</a></td>
+                    <td class="text-start">@client.ClientCode</td>
+                    <td class="text-center">@client.ContactCount</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}

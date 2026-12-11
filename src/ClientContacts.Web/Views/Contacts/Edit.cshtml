@@ -1,0 +1,60 @@
+@model ContactFormViewModel
+@{
+    var isNew = Model.Id is null;
+    var title = isNew ? "New contact" : $"{Model.Surname} {Model.Name}";
+    ViewData["Title"] = title;
+}
+
+<p><a asp-action="Index">&larr; Back to contacts</a></p>
+<h1 class="h3 mb-3" data-form-title>@title</h1>
+
+<ul class="nav nav-tabs" role="tablist">
+    <li class="nav-item" role="presentation">
+        <button class="nav-link active" type="button" role="tab" data-bs-toggle="tab" data-bs-target="#tab-general">General</button>
+    </li>
+    <li class="nav-item" role="presentation">
+        @* Disabled until the contact is saved: there is nothing to link to before it has an id. *@
+        <button class="nav-link" type="button" role="tab" data-bs-toggle="tab" data-bs-target="#tab-links"
+                data-links-tab data-links-url="@(isNew ? null : Url.Action("Clients", new { id = Model.Id }))"
+                disabled="@isNew">Client(s)</button>
+    </li>
+</ul>
+
+<div class="tab-content border border-top-0 rounded-bottom p-3">
+    <div class="tab-pane fade show active" id="tab-general" role="tabpanel">
+        <form asp-action="Save" method="post" data-ajax-form>
+            <input type="hidden" asp-for="Id" />
+
+            <div class="mb-3">
+                <label asp-for="Name" class="form-label"></label>
+                <input asp-for="Name" class="form-control" autocomplete="off" />
+                <span asp-validation-for="Name" class="text-danger"></span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="Surname" class="form-label"></label>
+                <input asp-for="Surname" class="form-control" autocomplete="off" />
+                <span asp-validation-for="Surname" class="text-danger"></span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="Email" class="form-label"></label>
+                @* type="text", not "email": the browser's own email check would hide our validation messages. *@
+                <input asp-for="Email" type="text" class="form-control" autocomplete="off" />
+                <span asp-validation-for="Email" class="text-danger"></span>
+            </div>
+
+            <div class="alert d-none" role="status" data-form-status></div>
+            <button type="submit" class="btn btn-primary">Save</button>
+        </form>
+    </div>
+
+    <div class="tab-pane fade" id="tab-links" role="tabpanel">
+        <div class="alert alert-danger d-none" role="alert" data-links-status></div>
+        <div data-links-container></div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

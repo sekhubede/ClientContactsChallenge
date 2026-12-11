@@ -1,0 +1,54 @@
+@model ContactClientsViewModel
+
+@if (Model.Available.Count > 0)
+{
+    <form class="row g-2 align-items-center mb-3" method="post"
+          asp-action="LinkClient" asp-route-id="@Model.ContactId" data-link-form>
+        <div class="col-auto">
+            <label for="link-client" class="visually-hidden">Client to link</label>
+            <select id="link-client" name="clientId" class="form-select">
+                @foreach (var client in Model.Available)
+                {
+                    <option value="@client.ClientId">@client.Name (@client.ClientCode)</option>
+                }
+            </select>
+        </div>
+        <div class="col-auto">
+            <button type="submit" class="btn btn-outline-primary">Link client</button>
+        </div>
+    </form>
+}
+else
+{
+    <p class="text-muted">There are no more clients to link. Create clients on the Clients page.</p>
+}
+
+@* The spec text here says "No contact(s) found."; treated as a copy-paste error (README, Assumptions). *@
+@if (Model.Linked.Count == 0)
+{
+    <p>No client(s) found.</p>
+}
+else
+{
+    <table class="table align-middle">
+        <thead>
+            <tr>
+                <th class="text-start">Client name</th>
+                <th class="text-start">Client code</th>
+                <th class="text-start"><span class="visually-hidden">Actions</span></th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var client in Model.Linked)
+            {
+                <tr>
+                    <td class="text-start">@client.Name</td>
+                    <td class="text-start">@client.ClientCode</td>
+                    <td class="text-start">
+                        <a href="@Url.Action("UnlinkClient", new { id = Model.ContactId, clientId = client.ClientId })" data-unlink>Unlink</a>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}

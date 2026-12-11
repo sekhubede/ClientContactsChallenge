@@ -1,0 +1,12 @@
+@{
+    ViewData["Title"] = "Contacts";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h1 class="h3 mb-0">Contacts</h1>
+    <a class="btn btn-primary" asp-action="Create">New contact</a>
+</div>
+
+<div data-list-container data-list-url="@Url.Action("List")">
+    <p class="text-muted">Loading contacts…</p>
+</div>
