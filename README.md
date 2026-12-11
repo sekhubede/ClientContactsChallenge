@@ -27,7 +27,7 @@ Tested on Windows 11 with SQL Server 2019 Developer Edition and Windows authenti
 From the repository root, run:
 
 ```powershell
-sqlcmd -S . -E -C -b -i database\schema.sql
+sqlcmd -S . -E -C -b -i database/schema.sql
 ```
 
 This creates the `ClientContactsChallenge` database and its tables. You can run it again safely: it only creates objects that don't exist yet, so your existing data is kept.
@@ -57,7 +57,7 @@ $env:ConnectionStrings__ClientContacts = "Server=(localdb)\MSSQLLocalDB;Database
 ### 3. Run the app
 
 ```powershell
-dotnet run --project src\ClientContacts.Web --launch-profile http
+dotnet run --project src/ClientContacts.Web --launch-profile http
 ```
 
 Open <http://localhost:5086>. The client list is the home page.

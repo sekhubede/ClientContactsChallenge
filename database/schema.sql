@@ -4,8 +4,8 @@
     Safe to run more than once: each object is created only if it does not exist yet,
     so existing data is kept.
 
-    Run (from any folder; quote the path because it may contain spaces):
-        sqlcmd -S . -E -C -b -i "C:\Users\Michael\Downloads\Challenge\ClientContactsChallenge\database\schema.sql"
+    Run from the repository root:
+        sqlcmd -S . -E -C -b -i database/schema.sql
 
         -S .   server: the default SQL Server instance on this machine
         -E     Windows authentication (your Windows login, no password)
